@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10"><meta name="description" content="CARLITOS RACHA SPORT — Análisis Inteligente Deportivo">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>CARLITOS RACHA SPORT</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#0b0d10;--card:#13161c;--line:#222630;--gold:#e0b84c;--green:#10b981;--red:#ef6464;--muted:#9299a7;--white:#f4f5f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding:76px 0 84px}
+header{position:fixed;z-index:5;top:0;left:0;right:0;height:66px;background:#0d1015ee;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:10px;backdrop-filter:blur(12px)}
+.logo{width:38px;height:38px;border:2px solid var(--gold);border-radius:12px;color:var(--gold);display:grid;place-items:center;font-weight:900}
+.brand{font-size:12px;font-weight:900;letter-spacing:.6px;line-height:1.2}.brand small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.status{margin-left:auto;border:1px solid var(--line);border-radius:20px;padding:6px 9px;font-size:10px;color:var(--gold);white-space:nowrap}
+main{max-width:760px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:16px;margin:0 0 12px}h3{font-size:13px;margin:0 0 8px;color:var(--gold)}
+.sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:0 0 10px;min-width:0}
+.kpi strong{display:block;font-size:22px;margin-top:5px}.kpi span,.muted{font-size:11px;color:var(--muted)}
+button,.btn{background:var(--gold);color:#17140b;border:0;border-radius:10px;padding:11px 13px;font-weight:800;font-size:12px;cursor:pointer}
+button.secondary{background:#202630;color:var(--white);border:1px solid #303744}button.danger{background:#3a2024;color:#ffb6b6;border:1px solid #67343a}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;background:#0d1015;color:var(--white);border:1px solid #303642;border-radius:9px;padding:11px;font:inherit;margin:5px 0 10px;min-width:0}
+label{font-size:11px;color:var(--muted);display:block}textarea{min-height:76px;resize:vertical}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.pill{display:inline-block;border:1px solid var(--line);padding:5px 8px;border-radius:30px;font-size:10px;color:var(--muted);margin:2px}
+.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}
+.nav{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#0d1015f5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+.nav button{background:transparent;color:var(--muted);padding:7px 1px;font-size:9px;font-weight:600;border-radius:8px}.nav button.active{color:var(--gold);background:#272315}
+.nav b{display:block;font-size:17px;margin-bottom:2px}
+.market{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.market label{border:1px solid var(--line);padding:7px;border-radius:9px;color:var(--white)}
+.item{border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border:0}
+.alert{background:#1c291f;border:1px solid #246346;color:#b8f5d8;border-radius:12px;padding:12px;margin:10px 0}
+.small{font-size:10px;color:var(--muted)}.hide{display:none!important}
+canvas{max-height:240px}
+@media(min-width:650px){body{padding-top:82px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="logo">CR</div><div class="brand">CARLITOS RACHA SPORT<small>Análisis Inteligente Deportivo</small></div><div class="status" id="connection">MODO DEMO</div></header>
+<main>
+<section class="page active" id="inicio">
+<h1>Panel deportivo</h1><p class="sub">Tu centro de análisis · Motor de inteligencia 2.0</p>
+<div class="grid">
+<div class="card kpi"><span>Racha W-L</span><strong id="streak">0-0</strong></div><div class="card kpi"><span>ROI</span><strong id="roi">0.0%</strong></div><div class="card kpi"><span>% acierto</span><strong id="hit">0%</strong></div><div class="card kpi"><span>Balance</span><strong id="balance">100.00 u</strong></div>
+</div>
+<div class="card"><h2>Accesos rápidos</h2><div class="row"><button class="secondary" onclick="sportFilter('football')">⚽ Fútbol</button><button class="secondary" onclick="sportFilter('basketball')">🏀 NBA</button><button class="secondary" onclick="sportFilter('nfl')">🏈 NFL</button><button class="secondary" onclick="sportFilter('tennis')">🎾 Tenis</button><button class="secondary" onclick="sportFilter('hockey')">🏒 Hockey</button></div></div>
+<div class="card"><h2>Pick destacado del día</h2><div id="featured" class="muted">Sin selecciones verificadas. Busca partidos y cuotas reales para evaluar.</div></div>
+<div class="card"><h2>Reglas Motor 2.0</h2><div class="small">EV = (probabilidad × cuota) − 1 · Apto: EV ≥ +3% y EV ≤ +10% · Kelly positivo · Stake = saldo × Kelly × 15%. Nunca se inventan cuotas ni probabilidades.</div></div>
+</section>
+
+<section class="page" id="partidos"><h1>Partidos</h1><p class="sub">Consulta datos y cuotas disponibles en tu plan.</p>
+<div class="card"><div class="grid">
+<div><label>Deporte</label><select id="sport"><option value="football">Fútbol</option><option value="basketball">Baloncesto / NBA</option><option value="nfl">NFL</option><option value="tennis">Tenis (API aparte)</option></select></div>
+<div><label>Fecha</label><input type="date" id="matchDate"></div>
+<div><label>Liga (ID API opcional)</label><input id="league" placeholder="ID de liga"></div>
+<div><label>Buscar equipo</label><input id="searchTeam" placeholder="Nombre del equipo"></div>
+</div><button onclick="searchMatches()">Buscar partidos reales</button> <button class="secondary" onclick="loadLive()">En vivo</button><div id="matchResults" class="small" style="margin-top:12px">Todavía no se han consultado partidos.</div></div>
+<div class="card"><h2>Calculadora Motor 2.0</h2>
+<div class="grid"><div><label>Mercado</label><select id="calcMarket"><option>Ganador (Local / Visitante / ML)</option><option>Gol 1T +0.5</option><option>Córners +7.5</option><option>Goles +2.5</option><option>Ambos anotan (BTTS Sí)</option></select></div><div><label>Cuota decimal real</label><input type="number" id="odds" min="1.01" step=".01" placeholder="Ej. 1.85"></div>
+<div><label>Probabilidad estimada (%)</label><input type="number" id="prob" min="1" max="99" step=".1" placeholder="Fuente/modelo"></div><div><label>Casa de apuestas</label><input id="bookmaker" placeholder="Casa real"></div>
+<div><label>Saldo (u)</label><input type="number" id="calcBalance" min="0" step=".01" value="100"></div><div><label>Tope por selección (u)</label><input type="number" id="cap" min=".01" step=".01" value="2"></div></div>
+<p class="small">La calculadora exige cuota y probabilidad ingresadas con respaldo. No estima probabilidades automáticamente ni valida mercados no disponibles.</p>
+<button onclick="calculate()">Evaluar selección</button><div id="verdict" style="margin-top:12px"></div></div>
+</section>
+
+<section class="page" id="envivo"><h1>En vivo</h1><p class="sub">Alertas de Gol 1T · Requiere servicio publicado y datos disponibles.</p>
+<div class="card"><div class="row"><div><h2>Alertas Gol 1T</h2><div class="small">Escaneo cada 2 minutos mientras esta pantalla está abierta.</div></div><label style="flex:0 0 auto"><input type="checkbox" id="alertsOn" checked style="width:auto"> Activadas</label></div>
+<div class="alert" id="alertStatus">Las alertas se activarán al conectar el servidor y autorizar notificaciones.</div>
+<button onclick="testAlert()">Probar aviso</button> <button class="secondary" onclick="requestNotifications()">Permitir notificaciones</button></div>
+<div class="card"><h2>Partidos en vivo</h2><div id="liveMatches" class="small">Pulsa “Actualizar en vivo” para consultar.</div><button class="secondary" onclick="loadLive()">Actualizar en vivo</button></div></section>
+
+<section class="page" id="creator"><h1>IA Creator</h1><p class="sub">Creador de combinadas con control de riesgo y una selección por partido.</p>
+<div class="card"><label>Pídela con tus palabras</label><textarea id="prompt" placeholder="Ej.: crea una combinada equilibrada de fútbol con partidos de hoy..."></textarea>
+<div class="row"><button class="secondary" onclick="preset('Segura')">Segura</button><button class="secondary" onclick="preset('Equilibrada')">Equilibrada</button><button class="secondary" onclick="preset('Atrevida')">Atrevida</button></div>
+<div class="grid"><div><label>Deporte</label><select id="creatorSport"><option>Fútbol</option><option>NBA</option><option>NFL</option><option>Tenis</option></select></div><div><label>Mercado</label><select id="creatorMarket"><option>Ganador</option><option>Gol 1T +0.5</option><option>Córners +7.5</option><option>Goles +2.5</option><option>BTTS Sí</option></select></div><div><label>Selecciones</label><select id="legs"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label>Prob. mínima (%)</label><input id="minProb" type="number" value="55"></div></div>
+<p class="small">El creador no inventa eventos. Añade selecciones previamente verificadas desde Partidos. No se generan picks ficticios.</p><button onclick="createCombo()">CREAR</button> <button class="secondary" onclick="copyCombo()">Copiar combinada</button><div id="comboResult" style="margin-top:12px"></div><canvas id="scatter"></canvas></div>
+</section>
+
+<section class="page" id="resultados"><h1>Resultados</h1><p class="sub">Registro manual de resultados y rendimiento.</p>
+<div class="grid"><div class="card kpi"><span>Ganadas</span><strong id="won">0</strong></div><div class="card kpi"><span>Perdidas</span><strong id="lost">0</strong></div><div class="card kpi"><span>Resueltas</span><strong id="resolved">0</strong></div><div class="card kpi"><span>% Acierto</span><strong id="accuracy">0%</strong></div><div class="card kpi"><span>ROI</span><strong id="roi2">0%</strong></div><div class="card kpi"><span>Beneficio neto</span><strong id="net">0.00 u</strong></div></div>
+<div class="card"><h2>Historial</h2><div id="history"></div><button class="danger" onclick="resetHistory()">Reiniciar historial</button></div><div class="card"><h2>Balance acumulado</h2><canvas id="historyChart"></canvas></div></section>
+
+<section class="page" id="cuenta"><h1>Cuenta y conexión</h1><p class="sub">La clave API se configura como secreto en Render; nunca se guarda en este navegador.</p>
+<div class="card"><h2>Estado del servidor</h2><div id="serverState" class="small">Sin comprobar.</div><button onclick="checkServer()">Comprobar servidor</button> <button class="secondary" onclick="checkApi()">Probar conexión API-Football</button></div>
+<div class="card"><h2>Parámetros Motor 2.0</h2><div class="grid"><div><label>Kelly (%)</label><input type="number" id="kellyPct" value="15"></div><div><label>Saldo base (u)</label><input type="number" id="bankroll" value="100"></div><div><label>Límite diario (%)</label><input type="number" id="dailyLimit" value="10"></div><div><label>Tope stake (u)</label><input type="number" id="maxStake" value="2"></div></div><button onclick="saveSettings()">Guardar parámetros</button></div>
+<div class="card"><h2>Instalar aplicación</h2><p class="small">En Android usa el menú de Chrome → “Instalar aplicación” o “Añadir a pantalla de inicio”. Se necesita HTTPS.</p><button onclick="installApp()" id="installBtn">Instalar App</button></div>
+<div class="card"><h2>Deportes y proveedores</h2><p class="small">Fútbol: API-Sports v3. Baloncesto y NFL: endpoints API-Sports, sujeto a tu plan y cobertura (caché 4 h). Tenis: requiere API externa específica. Las cuotas de cada mercado deben existir en la respuesta real de la casa.</p></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-page="inicio"><b>⌂</b>Inicio</button><button data-page="partidos"><b>⚽</b>Partidos</button><button data-page="envivo"><b>◉</b>En vivo</button><button data-page="creator"><b>✦</b>IA Creator</button><button data-page="resultados"><b>▤</b>Resultados</button><button data-page="cuenta"><b>☻</b>Cuenta</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let history=JSON.parse(localStorage.getItem("crs-history")||"[]");
+let picks=JSON.parse(localStorage.getItem("crs-picks")||"[]");
+let settings=JSON.parse(localStorage.getItem("crs-settings")||'{"kelly":15,"bankroll":100,"daily":10,"cap":2}');
+let installPrompt=null, comboText="";
+const markets=["Ganador (Local / Visitante / ML)","Gol 1T +0.5","Córners +7.5","Goles +2.5","Ambos anotan (BTTS Sí)"];
+$("matchDate").value=new Date().toISOString().slice(0,10);
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));}
+function sportFilter(s){$("sport").value=s;showPage("partidos");}
+function save(){localStorage.setItem("crs-history",JSON.stringify(history));localStorage.setItem("crs-picks",JSON.stringify(picks));}
+function getSettings(){return {kelly:Number($("kellyPct").value||15),bankroll:Number($("bankroll").value||100),daily:Number($("dailyLimit").value||10),cap:Number($("maxStake").value||2)}}
+function calc(odds,p,bank,cap){const ev=p*odds-1,k=(odds*p-1)/(odds-1);let stake=bank*k*(getSettings().kelly/100);if(odds>2.2)stake=Math.min(stake,1);stake=Math.min(stake,cap,bank*getSettings().daily/100);return {ev,k,stake,ok:ev>=.03&&ev<=.10&&k>0&&stake>0};}
+function calculate(){const odds=Number($("odds").value),p=Number($("prob").value)/100,bank=Number($("calcBalance").value),cap=Number($("cap").value);const house=$("bookmaker").value.trim();if(!(odds>1&&p>0&&p<1&&bank>0&&cap>0&&house)){ $("verdict").innerHTML='<span class="bad">RECHAZADO: completa cuota real, probabilidad fundamentada, saldo y casa de apuestas.</span>';return;}
+const r=calc(odds,p,bank,cap);const msg=r.ok?"APTO":"RECHAZADO";$("verdict").innerHTML=`<div class="card"><h2 class="${r.ok?'good':'bad'}">${msg}</h2><div>EV: <b>${(r.ev*100).toFixed(2)}%</b></div><div>Kelly: ${(r.k*100).toFixed(2)}%</div><div>Stake sugerido: ${r.stake.toFixed(2)} u</div><div>Casa: ${escapeHtml(house)}</div><button ${r.ok?'':'disabled'} onclick="savePick()">Guardar selección</button></div>`;window.lastCalc={...r,odds,p,house,market:$("calcMarket").value};}
+function savePick(){if(!window.lastCalc?.ok)return;picks.unshift({...window.lastCalc,id:Date.now(),status:"PENDIENTE",date:new Date().toISOString()});save();renderHistory();$("featured").textContent=`${window.lastCalc.market} · cuota ${window.lastCalc.odds} · ${window.lastCalc.house} · EV ${(window.lastCalc.ev*100).toFixed(2)}%`;alert("Selección guardada.");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function api(path){const r=await fetch(path);const d=await r.json();if(!r.ok)throw new Error(d.message||"Error de servidor");return d;}
+async function searchMatches(){const sport=$("sport").value;if(sport==="tennis"){ $("matchResults").textContent="Tenis requiere una API aparte; no se simulan partidos.";return;}const date=$("matchDate").value;let path=sport==="football"?`/api/football/fixtures?date=${encodeURIComponent(date)}`:`/api/${sport}/games?date=${encodeURIComponent(date)}`;if($("league").value)path+=`&league=${encodeURIComponent($("league").value)}`;
+$("matchResults").textContent="Consultando proveedor…";try{const d=await api(path);const arr=d.response||[];$("matchResults").innerHTML=arr.length?arr.slice(0,50).map(x=>{const h=x.teams?.home?.name||x.home?.name||"Equipo local";const a=x.teams?.away?.name||x.away?.name||"Equipo visitante";const id=x.fixture?.id||x.id||x.game?.id||"";return `<div class="item"><b>${escapeHtml(h)} vs ${escapeHtml(a)}</b><div class="small">ID ${escapeHtml(id)} · ${escapeHtml(x.league?.name||"Competición")}</div></div>`}).join(""):"No hay partidos en la respuesta para esos filtros."; }catch(e){$("matchResults").textContent=e.message;}}
+async function loadLive(){ $("liveMatches").textContent="Consultando partidos en vivo…";try{const d=await api("/api/football/fixtures?live=all");const arr=d.response||[];$("liveMatches").innerHTML=arr.length?arr.map(x=>`<div class="item"><b>${escapeHtml(x.teams?.home?.name)} ${x.goals?.home??"-"} - ${x.goals?.away??"-"} ${escapeHtml(x.teams?.away?.name)}</b><div class="small">${escapeHtml(x.fixture?.status?.elapsed??"")} min · ${escapeHtml(x.league?.name||"")}</div></div>`).join(""):"No hay partidos en vivo reportados.";const candidates=arr.filter(x=>x.goals?.home===0&&x.goals?.away===0&&(x.fixture?.status?.elapsed||0)>=12&&(x.fixture?.status?.elapsed||0)<=38);if(candidates.length&&$("alertsOn").checked){$("alertStatus").textContent=`Se encontraron ${candidates.length} partidos 0-0 entre 12' y 38'. Verifica cuotas reales de Gol 1T antes de apostar.`;notify("Alerta Gol 1T",`${candidates.length} partidos 0-0 dentro del rango.`);}}catch(e){$("liveMatches").textContent=e.message;}}
+function testAlert(){notify("CARLITOS RACHA SPORT","Prueba de notificación Gol 1T.");$("alertStatus").textContent="Aviso de prueba enviado si el navegador lo permite.";}
+async function requestNotifications(){if(!("Notification"in window)){alert("Este navegador no admite notificaciones.");return;}const p=await Notification.requestPermission();$("alertStatus").textContent="Permiso de notificaciones: "+p;}
+function notify(t,b){if("Notification"in window&&Notification.permission==="granted")new Notification(t,{body:b,icon:"/icon.svg"});if(navigator.vibrate)navigator.vibrate([180,80,180]);}
+function preset(p){$("prompt").value=`Combinada ${p.toLowerCase()} con datos verificados. No inventar cuotas ni probabilidades.`;}
+function createCombo(){const min=Number($("minProb").value||55)/100;const eligible=picks.filter(p=>p.status==="PENDIENTE"&&p.p>=min).slice(0,Number($("legs").value));const used=new Set();const chosen=eligible.filter(p=>{const key=p.matchId||p.event||String(p.id);if(used.has(key))return false;used.add(key);return true;});if(chosen.length<2){$("comboResult").textContent="Necesitas al menos dos selecciones pendientes guardadas y verificadas que cumplan la probabilidad mínima. No se generan selecciones ficticias.";return;}const prob=chosen.reduce((a,p)=>a*p.p,1),odds=chosen.reduce((a,p)=>a*p.odds,1),ev=prob*odds-1;comboText=chosen.map((p,i)=>`${i+1}. ${p.market} @ ${p.odds} (${(p.p*100).toFixed(1)}%) · ${p.house}`).join("\n")+`\nProb. independiente: ${(prob*100).toFixed(2)}% · Cuota combinada: ${odds.toFixed(2)} · EV combinada: ${(ev*100).toFixed(2)}%`;$("comboResult").innerHTML=`<pre style="white-space:pre-wrap">${escapeHtml(comboText)}</pre>`;}
+async function copyCombo(){if(!comboText){alert("Primero crea una combinada con selecciones verificadas.");return;}await navigator.clipboard.writeText(comboText);alert("Combinada copiada.");}
+function renderHistory(){const settled=history.filter(x=>["GANADA","PERDIDA","ANULADA"].includes(x.status));const won=history.filter(x=>x.status==="GANADA").length,lost=history.filter(x=>x.status==="PERDIDA").length;const net=history.reduce((a,x)=>a+(x.net||0),0),staked=history.reduce((a,x)=>a+(x.stake||0),0);const roi=staked?net/staked*100:0;const acc=won+lost?won/(won+lost)*100:0;
+$("won").textContent=won;$("lost").textContent=lost;$("resolved").textContent=settled.length;$("accuracy").textContent=acc.toFixed(1)+"%";$("roi2").textContent=roi.toFixed(1)+"%";$("net").textContent=net.toFixed(2)+" u";$("streak").textContent=won+"-"+lost;$("roi").textContent=roi.toFixed(1)+"%";$("hit").textContent=acc.toFixed(1)+"%";$("balance").textContent=(100+net).toFixed(2)+" u";
+$("history").innerHTML=picks.length?picks.map(p=>`<div class="item"><b>${escapeHtml(p.market)}</b> · ${p.odds} @ ${escapeHtml(p.house)}<div class="small">Stake ${p.stake.toFixed(2)} u · EV ${(p.ev*100).toFixed(1)}% · ${p.status}</div><div class="row"><button class="secondary" onclick="settle(${p.id},'GANADA')">Ganada</button><button class="secondary" onclick="settle(${p.id},'PERDIDA')">Perdida</button><button class="secondary" onclick="settle(${p.id},'ANULADA')">Anulada</button></div></div>`).join(""):"Sin registros todavía.";
+drawHistory();}
+function settle(id,status){const p=picks.find(x=>x.id===id);if(!p)return;p.status=status;p.net=status==="GANADA"?p.stake*(p.odds-1):status==="PERDIDA"?-p.stake:0;history=picks;save();renderHistory();}
+function resetHistory(){if(!confirm("¿Reiniciar todo el historial?"))return;picks=[];history=[];save();renderHistory();}
+function drawHistory(){const c=$("historyChart");if(!c||!window.Chart)return;const data=history.filter(x=>x.status!=="PENDIENTE");let sum=0;const vals=data.map(x=>sum+=x.net||0);if(window.hChart)window.hChart.destroy();window.hChart=new Chart(c,{type:"line",data:{labels:data.map((_,i)=>i+1),datasets:[{label:"Beneficio acumulado (u)",data:vals,borderColor:"#10b981",backgroundColor:"#10b98122",fill:true,tension:.25}]},options:{plugins:{legend:{labels:{color:"#ddd"}}},scales:{x:{ticks:{color:"#888"}},y:{ticks:{color:"#888"}}}}});}
+async function checkServer(){try{const d=await api("/api/health");$("serverState").textContent=`Servidor activo. Clave configurada: ${d.apiKeyConfigured?"Sí":"No"}.`; $("connection").textContent=d.apiKeyConfigured?"SERVIDOR OK":"MODO DEMO";}catch(e){$("serverState").textContent="No conectado: "+e.message;$("connection").textContent="MODO DEMO";}}
+async function checkApi(){try{const d=await api("/api/status");$("serverState").textContent="API-Sports respondió. Revisa el objeto de estado y límites del plan."; $("connection").textContent="CONECTADO";console.log(d);alert("API respondió. Revisa consola del navegador para el detalle del estado.");}catch(e){$("serverState").textContent=e.message;alert(e.message);}}
+function saveSettings(){settings=getSettings();localStorage.setItem("crs-settings",JSON.stringify(settings));alert("Parámetros guardados.");}
+async function installApp(){if(installPrompt){installPrompt.prompt();installPrompt=null;}else alert("En Chrome: menú ⋮ → Instalar aplicación o Añadir a pantalla de inicio.");}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if("Notification"in window&&Notification.permission==="granted")$("alertStatus").textContent="Notificaciones autorizadas.";
+setInterval(()=>{if($("envivo").classList.contains("active")&&$("alertsOn").checked)loadLive();},120000);
+$("kellyPct").value=settings.kelly;$("bankroll").value=settings.bankroll;$("dailyLimit").value=settings.daily;$("maxStake").value=settings.cap;
+renderHistory();checkServer();
+</script></body></html>

@@ -1,0 +1,18 @@
+{
+  "name": "CARLITOS RACHA SPORT — Análisis Inteligente Deportivo",
+  "short_name": "Carlitos Racha",
+  "description": "Análisis deportivo con datos y cuotas verificables.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
